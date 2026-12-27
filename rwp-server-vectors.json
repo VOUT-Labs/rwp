@@ -1,0 +1,88 @@
+{
+  "description": "RWP 1.2.0 server-session vectors. All values are UTF-8; canonical strings join lines with LF and have no trailing LF. Ed25519 is RFC 8032 pure Ed25519, so signatures are deterministic. signatureHex is lowercase hex of the 64-byte signature; the base64url form is unpadded.",
+  "specVersion": "1.2.0",
+  "key": {
+    "algorithm": "ed25519",
+    "source": "RFC 8032 section 7.1, TEST 1",
+    "secretKeyHex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+    "publicKeyHex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "publicKey": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+    "keyId": "k1_If4x36FUomFia_hUBG_SJxt77UtqvkWq",
+    "keyIdRule": "k1_ + first 32 characters of unpadded base64url(SHA-256(32-byte public key))",
+    "fingerprint": "21FE-31DF-A154-A261",
+    "fingerprintRule": "first 8 bytes of SHA-256(32-byte public key) as uppercase hex in four groups of four, joined by -"
+  },
+  "keyProof": {
+    "network": "bitcoin:testnet4",
+    "origin": "https://example.com",
+    "accountId": "account-1",
+    "clientRequestId": "request-1",
+    "publicKey": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+    "canonical": "RWP-SERVER-KEY/1\nbitcoin:testnet4\nhttps://example.com\naccount-1\nrequest-1\n11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+    "canonicalHex": "5257502d5345525645522d4b45592f310a626974636f696e3a746573746e6574340a68747470733a2f2f6578616d706c652e636f6d0a6163636f756e742d310a726571756573742d310a3131715941594b7843726656535f3754795751484f6737686376506170694d6c727749616150634855526f",
+    "signatureHex": "1bac747312f5fe4d1ade51a71efb5d3c8cc359d4695ea5a63db35563cd2db2f4f957eec87404c53e8a0afff0b40cbcf248b3e7fcdccdc3354de4e0d49ee9300b",
+    "proof": "G6x0cxL1_k0a3lGnHvtdPIzDWdRpXqWmPbNVY80tsvT5V-7IdATFPooK__C0DLzySLPn_NzNwzVN5ODUnukwCw"
+  },
+  "linkKeyProof": {
+    "description": "Link or QR provisioning: the accountId line is empty because the user selects the account in the wallet.",
+    "network": "bitcoin:testnet4",
+    "origin": "https://example.com",
+    "accountId": "",
+    "clientRequestId": "request-1",
+    "publicKey": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+    "canonical": "RWP-SERVER-KEY/1\nbitcoin:testnet4\nhttps://example.com\n\nrequest-1\n11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+    "canonicalHex": "5257502d5345525645522d4b45592f310a626974636f696e3a746573746e6574340a68747470733a2f2f6578616d706c652e636f6d0a0a726571756573742d310a3131715941594b7843726656535f3754795751484f6737686376506170694d6c727749616150634855526f",
+    "signatureHex": "3fd209f308bb73738ddce252dec1975ea2460f383e6257f71cb9979393d557eff2068d349bc316b1caa5b7d15050a55c89af78e32913cff890ef4a8b2f504b02",
+    "proof": "P9IJ8wi7c3ON3OJS3sGXXqJGDzg-Ylf3HLmXk5PVV-_yBo00m8MWscqlt9FQUKVcia944ykTz_iQ70qLL1BLAg"
+  },
+  "request": {
+    "network": "bitcoin:testnet4",
+    "method": "POST",
+    "host": "ln.example.com",
+    "path": "/v1/rwp/server",
+    "keyId": "k1_If4x36FUomFia_hUBG_SJxt77UtqvkWq",
+    "ts": "1893456000",
+    "nonceHex": "000102030405060708090a0b0c0d0e0f",
+    "nonce": "AAECAwQFBgcICQoLDA0ODw",
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":\"1\",\"method\":\"ln_payAddress\",\"params\":{\"clientRequestId\":\"payout:round-42\",\"address\":\"tvra1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexc4sqyak\",\"asset\":\"contract:COoyUdrh-mFHnywm-Ue5mVh9-RvHCDOQ-dfWUnj3-NVNzz1M\",\"amount\":\"19600000000\",\"reference\":\"round-42\"}}",
+    "bodySha256Hex": "87494e22e3f030b4e5626115f36a14dc675e5ca5207385e2374f113c3ec963fe",
+    "canonical": "RWP-SERVER-REQUEST/1\nbitcoin:testnet4\nPOST\nln.example.com\n/v1/rwp/server\nk1_If4x36FUomFia_hUBG_SJxt77UtqvkWq\n1893456000\nAAECAwQFBgcICQoLDA0ODw\n87494e22e3f030b4e5626115f36a14dc675e5ca5207385e2374f113c3ec963fe",
+    "canonicalHex": "5257502d5345525645522d524551554553542f310a626974636f696e3a746573746e6574340a504f53540a6c6e2e6578616d706c652e636f6d0a2f76312f7277702f7365727665720a6b315f49663478333646556f6d4669615f685542475f534a78743737557471766b57710a313839333435363030300a41414543417751464267634943516f4c4441304f44770a38373439346532326533663033306234653536323631313566333661313464633637356535636135323037333835653233373466313133633365633936336665",
+    "signatureHex": "47a64d7260f89102f6089a1ee331dc8a0fab54de4ae96b18f03f88802292de4332388f5aef078743d8c366f47e66b840b621f66a5c14671f7b418d6c1c00000a",
+    "sig": "R6ZNcmD4kQL2CJoe4zHcig-rVN5K6WsY8D-IgCKS3kMyOI9a7weHQ9jDZvR-ZrhAtiH2alwUZx97QY1sHAAACg",
+    "authorizationTemplate": "RWP1-Ed25519 key=\"k1_If4x36FUomFia_hUBG_SJxt77UtqvkWq\", ts=\"1893456000\", nonce=\"AAECAwQFBgcICQoLDA0ODw\", sig=\"{sig}\"",
+    "authorization": "RWP1-Ed25519 key=\"k1_If4x36FUomFia_hUBG_SJxt77UtqvkWq\", ts=\"1893456000\", nonce=\"AAECAwQFBgcICQoLDA0ODw\", sig=\"R6ZNcmD4kQL2CJoe4zHcig-rVN5K6WsY8D-IgCKS3kMyOI9a7weHQ9jDZvR-ZrhAtiH2alwUZx97QY1sHAAACg\""
+  },
+  "rejections": [
+    {
+      "case": "body changed by one byte after signing",
+      "code": 4100,
+      "reason": "bad_signature"
+    },
+    {
+      "case": "ts 121 seconds from server time",
+      "code": 4100,
+      "reason": "stale_timestamp"
+    },
+    {
+      "case": "same keyId and nonce within 600 seconds",
+      "code": 4100,
+      "reason": "nonce_reused"
+    },
+    {
+      "case": "keyId not registered on this network",
+      "code": 4100,
+      "reason": "unknown_key"
+    },
+    {
+      "case": "canonical bytes signed with host ln.example.org",
+      "code": 4100,
+      "reason": "bad_signature"
+    },
+    {
+      "case": "canonical bytes signed with network bitcoin:mainnet",
+      "code": 4100,
+      "reason": "bad_signature"
+    }
+  ]
+}

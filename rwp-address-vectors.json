@@ -1,0 +1,173 @@
+{
+  "description": "RWP 1.2.0 address vectors. address = bech32m(hrp, 0x00 || first 20 bytes of taggedHash(\"RWP/address/v1\", roleByte || identity)), where identity is the 32-byte x-only wallet_signIn key, roleByte is 00 (member) or 01 (project) and taggedHash(tag, m) = SHA256(SHA256(tag) || SHA256(tag) || m). The 21-byte payload is converted to 5-bit groups with zero padding. Identities are the wallet_signIn vectors (seed abandon x11 about, no passphrase).",
+  "specVersion": "1.2.0",
+  "hrp": {
+    "bitcoin:mainnet": "vra",
+    "bitcoin:testnet4": "tvra"
+  },
+  "addresses": [
+    {
+      "network": "bitcoin:testnet4",
+      "origin": "https://example.com",
+      "account": 0,
+      "identity": "9e32239a741422cfa1db5c8d071eac67eccdff67a8ccbf8ec15ff225886799a9",
+      "role": "member",
+      "roleByte": "00",
+      "payloadHex": "002fc3918de8da17ca264bd7194512c69037639936",
+      "address": "tvra1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexc4sqyak"
+    },
+    {
+      "network": "bitcoin:testnet4",
+      "origin": "https://example.com",
+      "account": 0,
+      "identity": "9e32239a741422cfa1db5c8d071eac67eccdff67a8ccbf8ec15ff225886799a9",
+      "role": "project",
+      "roleByte": "01",
+      "payloadHex": "00229c1ec1fc2b65ebc94a0db1874b8604e12dc549",
+      "address": "tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w"
+    },
+    {
+      "network": "bitcoin:mainnet",
+      "origin": "https://example.com",
+      "account": 0,
+      "identity": "7e0b2d1deecff83760545d09484bc95ce62fcebcd271c9645a7b7242d4f50202",
+      "role": "member",
+      "roleByte": "00",
+      "payloadHex": "00ff7a578d3a5add3c67558c34b5faf287f819ee30",
+      "address": "vra1qrlh54ud8fdd60r82kxrfd0672rlsx0wxq3j6vy9"
+    },
+    {
+      "network": "bitcoin:mainnet",
+      "origin": "https://example.com",
+      "account": 0,
+      "identity": "7e0b2d1deecff83760545d09484bc95ce62fcebcd271c9645a7b7242d4f50202",
+      "role": "project",
+      "roleByte": "01",
+      "payloadHex": "008928374f21342d42534d06b45d6e49a2d36a783d",
+      "address": "vra1qzyjsd60yy6z6sjnf5rtghtwfx3dx6nc85phs4tj"
+    },
+    {
+      "network": "bitcoin:testnet4",
+      "origin": "https://example.com",
+      "account": 1,
+      "identity": "1a71d13be0ef4666edd3524679b07cde0c4c530d6816ef5a143ed8f727cde35e",
+      "role": "member",
+      "roleByte": "00",
+      "payloadHex": "00f135cda1e80cbfec9b5f140c88966cda8b5ab8c5",
+      "address": "tvra1qrcntndpaqxtlmymtu2qezykdndgkk4cc5faf3nv"
+    },
+    {
+      "network": "bitcoin:testnet4",
+      "origin": "https://example.com",
+      "account": 1,
+      "identity": "1a71d13be0ef4666edd3524679b07cde0c4c530d6816ef5a143ed8f727cde35e",
+      "role": "project",
+      "roleByte": "01",
+      "payloadHex": "004eca7f83984d72093941d561d0e1559e90b0112b",
+      "address": "tvra1qp8v5lurnpxhyzfeg82kr58p2k0fpvq39v24jhyv"
+    },
+    {
+      "network": "bitcoin:testnet4",
+      "origin": "https://app.example.com",
+      "account": 0,
+      "identity": "6503eeb4b699aca47bdd05f1e26d65e09e20e2840bab8ad4ac7d90058873edc5",
+      "role": "member",
+      "roleByte": "00",
+      "payloadHex": "00b417f5263fb752c32f9801a9bd7691d1d02f4b74",
+      "address": "tvra1qz6p0afx87m49se0nqq6n0tkj8gaqt6tws9uvnd0"
+    },
+    {
+      "network": "bitcoin:testnet4",
+      "origin": "https://app.example.com",
+      "account": 0,
+      "identity": "6503eeb4b699aca47bdd05f1e26d65e09e20e2840bab8ad4ac7d90058873edc5",
+      "role": "project",
+      "roleByte": "01",
+      "payloadHex": "001556b212e76d9f42953c37ea09d4aa9a2b0f4050",
+      "address": "tvra1qq24dvsjuake7s548sm75zw542dzkr6q2qhwlcn4"
+    }
+  ],
+  "otherHrp": {
+    "description": "The encoding does not depend on the network beyond the HRP; these reuse the Testnet4 account-0 identity with the Mainnet HRP to test the HRP input only.",
+    "addresses": [
+      {
+        "identity": "9e32239a741422cfa1db5c8d071eac67eccdff67a8ccbf8ec15ff225886799a9",
+        "role": "member",
+        "hrp": "vra",
+        "address": "vra1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexcntklrq"
+      },
+      {
+        "identity": "9e32239a741422cfa1db5c8d071eac67eccdff67a8ccbf8ec15ff225886799a9",
+        "role": "project",
+        "hrp": "vra",
+        "address": "vra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fy2m3umc"
+      }
+    ]
+  },
+  "activation": {
+    "description": "Address activation: BIP340 signature by the identity key over taggedHash(\"RWP/address/v1-activation\", UTF-8 message), message lines joined by LF with no trailing LF. The identity here is the BIP340 test key with secret 3; with all-zero aux randomness the signature is deterministic. Wallets use fresh aux randomness: verify signatures, do not compare them byte for byte.",
+    "secretKeyHex": "0000000000000000000000000000000000000000000000000000000000000003",
+    "identity": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "network": "bitcoin:testnet4",
+    "origin": "https://example.com",
+    "role": "member",
+    "address": "tvra1qpuyf8qc8wck40pxu0mcllqdwkth3m6txurdcy4u",
+    "message": "RWP-ADDRESS/1\nbitcoin:testnet4\nhttps://example.com\ntvra1qpuyf8qc8wck40pxu0mcllqdwkth3m6txurdcy4u",
+    "messageHex": "5257502d414444524553532f310a626974636f696e3a746573746e6574340a68747470733a2f2f6578616d706c652e636f6d0a747672613171707579663871633877636b3430707875306d636c6c7164776b7468336d36747875726463793475",
+    "digestHex": "4d33edae8a9fe5ec8b17c960b4d6dd92e63db23a92f2a1b0f8d59c9681e82074",
+    "auxRandHex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "signature": "e0609806097daab275e732b7758c292eba930eb3990ddd2fa901a07f0f692a018246d6678835ba5a10dd8ea13e94be9b1a62efb0d0ae6f6483962a84076e7bdb"
+  },
+  "projectActivation": {
+    "description": "Project address activation (sent by the wallet as grants.projectAddress when a project approves a DApp server session): the same rule as activation, with the role-project (0x01) address of the same identity in the message. Secret 3 BIP340 test key, all-zero aux randomness.",
+    "secretKeyHex": "0000000000000000000000000000000000000000000000000000000000000003",
+    "identity": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+    "network": "bitcoin:testnet4",
+    "origin": "https://example.com",
+    "role": "project",
+    "address": "tvra1qrxhv2gmjpjsq3nuhrueu3hxlqy6jlzqygsmtkwa",
+    "message": "RWP-ADDRESS/1\nbitcoin:testnet4\nhttps://example.com\ntvra1qrxhv2gmjpjsq3nuhrueu3hxlqy6jlzqygsmtkwa",
+    "messageHex": "5257502d414444524553532f310a626974636f696e3a746573746e6574340a68747470733a2f2f6578616d706c652e636f6d0a7476726131717278687632676d6a706a7371336e7568727565753368786c7179366a6c7a717967736d746b7761",
+    "digestHex": "88c6d7985b0e3f70bfd27f5213ff85904efd3478fc739a20874138bee2d5f25f",
+    "auxRandHex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "signature": "7e044f663baf13bde180b782ee713d209dd72d1e5bd2fae03a1f1f5556207ec18a9c1aba6cab2d74ab395e81a7aab59cabd507098caf27485f7d6f063dc85552"
+  },
+  "invalid": [
+    {
+      "case": "checksum changed in last character",
+      "address": "tvra1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexc4sqyah",
+      "code": -32602
+    },
+    {
+      "case": "bech32 (not bech32m) checksum",
+      "address": "tvra1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexcqvsgc5",
+      "code": -32602
+    },
+    {
+      "case": "mixed case",
+      "address": "TVRA1Qqhu8yvdardp0j3xf0t3j3gjc6grwcuexc4sqyak",
+      "code": -32602
+    },
+    {
+      "case": "version byte 0x01",
+      "address": "tvra1qyhu8yvdardp0j3xf0t3j3gjc6grwcuexcsnwpqn",
+      "code": -32602
+    },
+    {
+      "case": "20-byte payload (version byte missing)",
+      "address": "tvra19lperr0gmgtu5fjt6uv52ykxjqmk8xfkzdzyw9",
+      "code": -32602
+    },
+    {
+      "case": "unknown HRP",
+      "address": "rva1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexcfpcrah",
+      "code": -32602
+    },
+    {
+      "case": "Mainnet address on a Testnet4 wallet",
+      "address": "vra1qqhu8yvdardp0j3xf0t3j3gjc6grwcuexcntklrq",
+      "code": 4901,
+      "walletNetwork": "bitcoin:testnet4"
+    }
+  ]
+}

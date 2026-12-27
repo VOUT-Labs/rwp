@@ -1,0 +1,52 @@
+{
+  "specVersion": "1.4.0",
+  "challenges": [
+    {
+      "name": "BTC amount is an exact decimal string in millisatoshis",
+      "header": "v=1, address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w\", asset=\"btc\", amount=\"1000000\", reference=\"report:42\", expires=1893456000",
+      "value": { "v": 1, "address": "tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w", "asset": "btc", "amount": "1000000", "reference": "report:42", "expires": 1893456000 }
+    },
+    {
+      "name": "quoted commas and escaped quotes stay in the memo, unknown fields are ignored",
+      "header": "memo=\"A, \\\"B\\\"\", extra=\"v=2,ignored\", v=1,asset=\"contract:COoyUdrh-mFHnywm-Ue5mVh9-RvHCDOQ-dfWUnj3-NVNzz1M\",amount=\"9007199254740993\",reference=\"X-5\",expires=1893456000,address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w\"",
+      "value": { "v": 1, "address": "tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w", "asset": "contract:COoyUdrh-mFHnywm-Ue5mVh9-RvHCDOQ-dfWUnj3-NVNzz1M", "amount": "9007199254740993", "reference": "X-5", "expires": 1893456000, "memo": "A, \"B\"" }
+    },
+    {
+      "name": "missing expiry",
+      "header": "v=1, address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w\", asset=\"btc\", amount=\"1\", reference=\"r\"",
+      "value": null
+    },
+    {
+      "name": "reference longer than 64 characters",
+      "header": "v=1, address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w\", asset=\"btc\", amount=\"1\", reference=\"01234567890123456789012345678901234567890123456789012345678901234\", expires=1893456000",
+      "value": null
+    },
+    {
+      "name": "unsupported version",
+      "header": "v=2, address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w\", asset=\"btc\", amount=\"1000\", reference=\"r\", expires=1893456000",
+      "value": null
+    },
+    {
+      "name": "invalid address checksum",
+      "header": "v=1, address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889q\", asset=\"btc\", amount=\"1\", reference=\"r\", expires=1893456000",
+      "value": null
+    },
+    {
+      "name": "fractional base units",
+      "header": "v=1, address=\"tvra1qq3fc8kpls4kt67ffgxmrp6tsczwztw9fyvq889w\", asset=\"btc\", amount=\"1.5\", reference=\"r\", expires=1893456000",
+      "value": null
+    }
+  ],
+  "payments": [
+    {
+      "name": "retry with the same reference and settled operation",
+      "value": { "reference": "report:42", "operation": "payment-42" },
+      "header": "v=1, reference=\"report:42\", operation=\"payment-42\""
+    },
+    {
+      "name": "reject header injection",
+      "value": { "reference": "report:42", "operation": "payment-42\r\nInjected: x" },
+      "header": null
+    }
+  ]
+}
