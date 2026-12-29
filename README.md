@@ -692,6 +692,48 @@ OpenRPC `RpcError`/`ErrorData` define shapes. Clients MUST branch on codes/outco
 
 Structured whole-lot swap/offer methods and issuance are planned for later versions, not callable APIs.
 
+## Reference client SDK
+
+[reference/rwp-client.mjs](reference/rwp-client.mjs) (with TypeScript declarations in [reference/rwp-client.d.ts](reference/rwp-client.d.ts)) is a zero-dependency ES module for dApps implementing RWP 1.1–1.4:
+
+- Validated, UUID-deduplicated wallet discovery (`discoverProviders`).
+- Automatic RWP 1.3 one-step `wallet_connect` (bundling `signIn` and `address` into a single native confirmation when advertised) with sequential fallback for 1.1/1.2 wallets.
+- Capability caching per provider instance (invalidated automatically on `networkChanged`).
+- Active page `LightningSession` tracking from `ln_sessionChanged` for zero-prompt 1-RTT payments (`payAddress`).
+- Durable `clientRequestId` preservation and safe replay recovery (`executeIdempotent`) on unknown-outcome transport errors (`4900` / `-32000`), never retrying user rejections (`4001`).
+- One-call HTTP 402 RWP payment handling (`fetchWithRwpPay`), built on [reference/rwp-pay.mjs](reference/rwp-pay.mjs).
+
+```js
+import { createRwpClient, discoverProviders } from "./reference/rwp-client.mjs";
+
+const discovery = discoverProviders();
+// Present discovery.list() to the user, then wrap their chosen provider:
+const client = createRwpClient(chosen.provider);
+
+const { account, signIn, address } = await client.connect({
+  methods: ["wallet_signIn", "ln_getAddress", "ln_requestSession", "ln_payAddress"],
+  signIn: challengeFromServer,
+  address: true,
+});
+
+// Optional: request a budgeted page allowance once, then pay in 1 RTT without prompts
+await client.createSession({
+  label: "Quick actions",
+  methods: ["ln_payAddress"],
+  budgets: [{ asset: "btc", amount: "10000000", period: "daily", maxPaymentAmount: "1000000" }],
+  expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+});
+
+// Automatically attaches the active session when within budget, or pays an HTTP 402 challenge
+const response = await client.fetchWithRwpPay("https://api.example/resource");
+```
+
+Run the reference tests with Node 22+:
+
+```sh
+node --test reference/rwp-client.test.mjs reference/rwp-pay.test.mjs
+```
+
 ## Validate the specification
 
 In `apps/docs`, run `npm run generate:provider`, `npm run check`, then `npm run build`. Checks MUST validate the vendored OpenRPC meta-schema, generated pages, examples, downloaded JSON and read-only legacy alias coverage. Build/check MUST NOT fetch schemas or install dependencies. [Vendor provenance](vendor/README.md) records sources and licenses.
